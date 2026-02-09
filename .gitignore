@@ -1,0 +1,32 @@
+# Node
+node_modules/
+**/node_modules/
+
+# Vite / frontend build
+frontend/dist/
+frontend/.vite/
+
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+backend/.venv/
+.venv/
+
+# Env files
+.env
+*.env
+frontend/.env
+
+# Data / artifacts
+backend/data/
+*.csv
+*.xlsx
+*.xls
+
+# OS
+.DS_Store
+
+# Logs
+*.log

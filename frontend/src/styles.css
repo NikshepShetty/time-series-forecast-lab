@@ -1,0 +1,331 @@
+@import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&display=swap');
+
+:root {
+  --bg: #0b1020;
+  --bg-soft: #121a2e;
+  --card: #1b2540;
+  --card-2: #162038;
+  --text: #f5f7ff;
+  --muted: #b8c0d9;
+  --accent: #ffb703;
+  --accent-2: #fb8500;
+  --accent-soft: rgba(255, 183, 3, 0.18);
+  --border: rgba(255, 255, 255, 0.08);
+  --border-strong: rgba(255, 255, 255, 0.16);
+  --shadow: 0 16px 32px rgba(3, 7, 18, 0.35);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: 'Space Grotesk', sans-serif;
+  background: linear-gradient(180deg, #0b1020 0%, #0b1020 45%, #070b16 100%);
+  color: var(--text);
+  min-height: 100vh;
+  color-scheme: dark;
+  position: relative;
+  overflow-x: hidden;
+}
+
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background:
+    radial-gradient(circle at 20% 15%, rgba(255, 183, 3, 0.12), transparent 50%),
+    radial-gradient(circle at 85% 10%, rgba(142, 202, 230, 0.1), transparent 55%);
+  pointer-events: none;
+  z-index: 0;
+}
+
+main {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 48px 24px 72px;
+  position: relative;
+  z-index: 1;
+}
+
+header {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-bottom: 32px;
+  padding: 20px 24px;
+  border-radius: 18px;
+  background: var(--card);
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow);
+}
+
+h1 {
+  margin: 0;
+  font-size: 32px;
+  font-weight: 700;
+}
+
+p {
+  margin: 0;
+  color: var(--muted);
+}
+
+.section {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 24px;
+  margin-bottom: 24px;
+  box-shadow: var(--shadow);
+  position: relative;
+  overflow: hidden;
+}
+
+.section::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: 16px;
+  border: 1px solid rgba(255, 255, 255, 0.04);
+  pointer-events: none;
+}
+
+.section h2 {
+  margin: 0 0 16px;
+  font-size: 20px;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 16px;
+}
+
+input[type='file'],
+select,
+input[type='number'] {
+  width: 100%;
+  padding: 10px 12px;
+  border-radius: 10px;
+  border: 1px solid var(--border-strong);
+  background: var(--bg-soft);
+  color: var(--text);
+  transition: border-color 0.2s ease, box-shadow 0.2s ease, transform 0.2s ease;
+}
+
+input[type='file']:focus-visible,
+select:focus-visible,
+input[type='number']:focus-visible {
+  outline: none;
+  border-color: rgba(255, 183, 3, 0.6);
+  box-shadow: 0 0 0 3px rgba(255, 183, 3, 0.2);
+  transform: translateY(-1px);
+}
+
+input[type='range'] {
+  width: 100%;
+}
+
+button {
+  padding: 12px 18px;
+  background: var(--accent);
+  border: none;
+  border-radius: 12px;
+  color: #1a1200;
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: 0 10px 20px rgba(255, 183, 3, 0.2);
+  transition: transform 0.2s ease, box-shadow 0.2s ease, filter 0.2s ease;
+}
+
+button:hover:not(:disabled) {
+  transform: translateY(-2px);
+  box-shadow: 0 18px 40px rgba(251, 133, 0, 0.35);
+  filter: saturate(1.05);
+}
+
+button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14px;
+}
+
+.table thead {
+  background: rgba(10, 16, 30, 0.5);
+}
+
+.table th,
+.table td {
+  border-bottom: 1px solid var(--border);
+  padding: 8px;
+  text-align: left;
+}
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 6px 10px;
+  border-radius: 999px;
+  background: rgba(255, 183, 3, 0.15);
+  color: var(--accent);
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.metrics {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 12px;
+  margin-top: 12px;
+}
+
+.metric-card {
+  background: var(--bg-soft);
+  padding: 12px;
+  border-radius: 12px;
+  border: 1px solid var(--border);
+}
+
+.chart-container {
+  width: 100%;
+  height: 360px;
+}
+
+.range-group {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 14px;
+  border-radius: 12px;
+  border: 1px solid var(--border);
+  background: var(--bg-soft);
+}
+
+.range-values {
+  display: flex;
+  justify-content: space-between;
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.range-slider {
+  position: relative;
+  height: 36px;
+  padding: 6px 8px;
+}
+
+.range-track {
+  position: relative;
+  height: 100%;
+  border-radius: 999px;
+  border: 1px solid var(--border-strong);
+  background: rgba(255, 255, 255, 0.04);
+  display: flex;
+  align-items: center;
+  padding: 0 12px;
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.04);
+  cursor: pointer;
+  user-select: none;
+  touch-action: none;
+}
+
+.range-rail {
+  position: absolute;
+  left: var(--track-inset, 12px);
+  right: var(--track-inset, 12px);
+  top: 0;
+  bottom: 0;
+  pointer-events: none;
+}
+
+.range-rail .range-fill,
+.range-rail .range-handle {
+  pointer-events: auto;
+}
+
+.range-track::after {
+  content: '';
+  position: absolute;
+  left: var(--track-inset, 12px);
+  right: var(--track-inset, 12px);
+  height: 4px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.12);
+}
+
+.range-fill {
+  position: absolute;
+  height: 4px;
+  border-radius: 999px;
+  background: rgba(255, 183, 3, 0.7);
+  box-shadow: none;
+  left: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 1;
+  transition: none;
+}
+
+.range-handle {
+  position: absolute;
+  top: 50%;
+  height: 22px;
+  width: 22px;
+  border-radius: 50%;
+  border: 2px solid rgba(10, 16, 30, 0.85);
+  background: var(--accent);
+  box-shadow: 0 0 0 3px rgba(255, 183, 3, 0.18);
+  transform: translate(-50%, -50%);
+  cursor: ew-resize;
+  z-index: 2;
+  user-select: none;
+  touch-action: none;
+  outline: none;
+  transition: none;
+  box-sizing: border-box;
+  display: block;
+}
+
+.range-handle::after {
+  content: none;
+}
+
+.range-handle--min {
+  z-index: 3;
+}
+
+.range-handle--max {
+  z-index: 4;
+}
+
+.range-handle:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 4px rgba(255, 183, 3, 0.35);
+}
+
+
+.range-handle:active {
+  cursor: ew-resize;
+}
+
+.error {
+  color: #ff7b7b;
+  background: rgba(255, 123, 123, 0.12);
+  border: 1px solid rgba(255, 123, 123, 0.3);
+  padding: 10px 12px;
+  border-radius: 10px;
+  margin-top: 12px;
+}
+
+.field-error {
+  margin-top: 6px;
+  font-size: 12px;
+  color: #ffb4b4;
+}
